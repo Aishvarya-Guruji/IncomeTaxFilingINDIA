@@ -5,7 +5,7 @@ const path = require('path'), assert = require('assert');
 const out = process.argv[2], url = process.env.URL || 'http://localhost:8123/', fx = (f) => path.join(__dirname, 'fixtures', f);
 (async () => {
   const b = await chromium.launch(), errors = [];
-  const open = async (o) => { const c = await b.newContext(o), p = await c.newPage(); p.on('pageerror', (e) => errors.push(e.message)); p.on('console', (m) => m.type() === 'error' && !/fonts\.g|ERR_|Failed to load resource/.test(m.text()) && errors.push(m.text())); await p.goto(url); await p.waitForSelector('.big'); return p; };
+  const open = async (o) => { const c = await b.newContext(o), p = await c.newPage(); p.on('pageerror', (e) => errors.push(e.message)); p.on('console', (m) => m.type() === 'error' && !/ERR_/.test(m.text()) && errors.push(m.text())); await p.goto(url); await p.waitForSelector('.big'); return p; };
   const steps = ['you', 'documents', 'income', 'investments', 'deductions', 'taxes', 'checks', 'filing'];
   const wide = (p) => p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 
@@ -68,6 +68,18 @@ const out = process.argv[2], url = process.env.URL || 'http://localhost:8123/', 
   await p.setInputFiles('#files', fx('form16-sideways.pdf')); await p.click('[data-act=use-read]'); s = await st(); assert.equal(s.employers.length, jobs + 1); assert.ok(!JSON.stringify(s).includes('"lines"'), 'document text is not kept');
   await p.reload(); await p.waitForSelector('.big'); assert.equal((await st()).trades.length, n + 1, 'the draft survives a reload');
   await p.click('text=Clear everything'); await p.click('text=Press again to clear'); assert.equal((await st()).trades.length, 0);
+  // Everything comes from this site, including the font and its rupee sign
+  const c = await b.newContext({ viewport: { width: 390, height: 800 } }), q = await c.newPage(), outside = [];
+  q.on('pageerror', (e) => errors.push('offline: ' + e.message)); q.on('request', (r) => { if (!r.url().startsWith(url) && !/^(data|blob):/.test(r.url())) outside.push(r.url()); });
+  await q.goto(url); await q.evaluate(() => navigator.serviceWorker.ready); await q.waitForFunction(() => navigator.serviceWorker.controller);
+  assert.ok(await q.evaluate(async () => { await document.fonts.ready; return [...document.fonts].every((f) => f.status === 'loaded'); }), 'the font is loaded');
+  assert.ok(await q.isVisible('#install'), 'the install help is shown');
+  if (out) await q.locator('footer').screenshot({ path: `${out}/phone-install.png` });
+  // With the internet off it still opens, and still reads a PDF
+  await c.setOffline(true); await q.reload(); await q.waitForSelector('.big'); await q.click('text=Start with my own details');
+  await q.evaluate(() => { location.hash = 'documents'; }); await q.setInputFiles('#files', fx('form16-style.pdf')); await q.waitForSelector('[data-act=use-read]'); await q.click('[data-act=use-read]');
+  assert.equal((await q.evaluate(() => JSON.parse(sessionStorage.getItem('itr-draft')))).employers[0].salary, 3200000);
+  assert.deepEqual(outside, []);
   assert.deepEqual(errors, []);
   console.log('browser check passed'); await b.close();
 })().catch((e) => { console.error(e.message || e); process.exit(1); });

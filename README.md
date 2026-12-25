@@ -17,6 +17,8 @@ It does not file the return for you. You submit it yourself, free, on incometax.
 - [What it does](#what-it-does)
 - [Who can use it](#who-can-use-it)
 - [How to use it](#how-to-use-it)
+- [Install it like an app](#install-it-like-an-app)
+- [Other ways to use it](#other-ways-to-use-it)
 - [Which year is this for?](#which-year-is-this-for)
 - [Your privacy](#your-privacy)
 - [Common questions](#common-questions)
@@ -78,6 +80,31 @@ It suits people with a salary or pension who may also have shares, mutual funds,
 8. Compare the portal's total income and tax with the sheet. If they differ, find out why before going on.
 9. Submit, then verify the return within 30 days. A return that is not verified does not count.
 
+## Install it like an app
+
+Once the page is [online](#put-it-online), people can add it to their home screen. It then opens like an app, even without internet.
+
+| Device | How |
+| --- | --- |
+| Android | Open the browser menu, then choose **Install app** or **Add to Home screen** |
+| iPhone or iPad | Open the page in Safari, press **Share**, then **Add to Home Screen** |
+| Computer | In Chrome or Edge, press the install button in the address bar |
+
+- With internet, it always uses the newest version, so tax rules do not go out of date.
+- Without internet, everything works, including reading documents. You need internet only to file on the portal.
+- Closing the app clears your entries, just like closing the browser tab. Copy the filing sheet before you close it.
+
+## Other ways to use it
+
+| Use | How |
+| --- | --- |
+| **Teach a class or workshop** | The page opens with a made-up example, so nobody has to show their own salary. The invented documents in `tests/fixtures` can be used to practise adding files. The password for the sample AIS is `test-only-password` |
+| **Check a Form 16** | Add it, then open the Tax step. It shows whether the employer's tax agrees with this year's rates |
+| **Work out capital gains only** | Add a broker report, then take the Schedule 112A file from the Filing sheet and do the rest on the portal yourself |
+| **Check an AIS before filing** | Add the AIS and see which interest, dividends or sales are missing from your figures |
+| **Get ready for your accountant** | Press **Copy the whole sheet** on the Filing sheet and send it to them |
+| **Make a first draft in an accountant's office** | It handles one person at a time. Press **Clear everything** between clients |
+
 ## Which year is this for?
 
 India uses two names for the same income, which causes many mistakes:
@@ -106,7 +133,8 @@ Check that your Form 16 says **assessment year 2026-27**. The tool warns you abo
 - Entries stay in the browser tab and go when you close it. **Clear everything** removes them at once.
 - PDF passwords are used once to open the file and never stored.
 - The tool never asks for your PAN, Aadhaar or bank details. Do not enter them.
-- The page loads its font from Google Fonts, so Google sees that a visitor opened the page. It does not receive anything you enter.
+- The page loads nothing from other websites. Even the font is part of this project.
+- An installed copy keeps the page itself on the device so it works offline. It does not keep your entries.
 
 ## Common questions
 
@@ -146,6 +174,16 @@ The whole project is plain files, so any static host works. With GitHub Pages:
 2. Under **Build and deployment**, choose **Deploy from a branch**.
 3. Pick the **main** branch and the **/ (root)** folder, then save.
 
+**Use your own web address.** On the same Pages screen, enter it under **Custom domain**, such as `tax.example.com`, and follow GitHub's steps. Installing the page like an app needs a secure address (https), which GitHub Pages provides.
+
+**Show it inside another website.** Add this where it should appear, with your own address:
+
+```html
+<iframe src="https://YOUR-ADDRESS/" title="Tax return prep" allow="clipboard-write" style="width:100%;height:900px;border:0"></iframe>
+```
+
+**Keep it inside an office.** Put the files on any web server on the office network. Nothing else is needed. The app cannot be installed from there unless the server uses https.
+
 Before sharing it widely, have a chartered accountant review the results and test it with real documents from several employers and brokers.
 
 ## How the code is organised
@@ -154,9 +192,13 @@ Plain JavaScript modules, with no framework and no build step.
 
 ```text
 index.html            The page shell: heading, notes and footer
+manifest.json         Name, colours and icons of the installed app
+sw.js                 Keeps a copy of the page so it opens without internet
+icons/                Icons of the installed app
 css/app.css           Colours, layout, phone and dark mode
 js/
   ui.js               The eight steps and everything you can press
+  install.js          Help for installing the page like an app
   apply.js            Puts figures from a document into the return
   sample.js           The made-up example
   rules/
@@ -179,7 +221,7 @@ js/
     layout.js         Makes a document's layout safe to share
 tests/                Automated tests and invented documents
 tools/                Scripts for making test files and asking the official utility
-vendor/               PDF.js, the only library used
+vendor/               PDF.js, the only library used, and the font
 docs/                 Pictures for this page
 ```
 
@@ -241,6 +283,7 @@ The nil band is ₹3 lakh from age 60 and ₹5 lakh from age 80.
 - **Document layouts.** Form 16 reading is tested on 21 different layouts, plus sideways, form-field and picture PDFs.
 - **Schedule 112A.** The file header matches the official template exactly.
 - **In a real browser.** The whole flow is run at desktop, tablet and phone sizes, in light and dark mode.
+- **Without internet.** The page is opened and reads a Form 16 with the network switched off. Installing it has not been tried on a real phone yet.
 
 Every document in `tests/fixtures` is invented. So far only one real Form 16 has been tried, and no real AIS or broker report.
 
@@ -291,7 +334,7 @@ node tests/browser-check.cjs
 ## Updating it for the next year
 
 1. Copy `js/rules/fy2025-26.js` to a new file and change every rate, limit and date.
-2. Point `js/ui.js` and the tests to the new file.
+2. Point `js/ui.js` and the tests to the new file, and add it to the list in `sw.js`.
 3. Search the project for `2025`, `2026` and `2027`. The page text, warnings and help notes name the year directly.
 4. Compare the new return forms with `js/engine/filing-sheet.js`, and update the schedule names and row numbers.
 5. Check the new Schedule 112A template against the header in `js/engine/capital-gains.js`.
@@ -302,7 +345,7 @@ The Income-tax Act 2025 replaces the 1961 Act from 1 April 2026, so expect new s
 
 ## Credits, licence and disclaimer
 
-**Credits.** Tax rules, form wording and the Schedule 112A layout come from material published by the Income Tax Department, Government of India, for AY 2026-27. PDFs are read with [PDF.js](https://mozilla.github.io/pdf.js/) by Mozilla, under the Apache 2.0 licence (`vendor/pdfjs-LICENSE.txt`).
+**Credits.** Tax rules, form wording and the Schedule 112A layout come from material published by the Income Tax Department, Government of India, for AY 2026-27. PDFs are read with [PDF.js](https://mozilla.github.io/pdf.js/) by Mozilla, under the Apache 2.0 licence (`vendor/pdfjs-LICENSE.txt`). The font is [Anek Latin](https://github.com/EkType/Anek) by Ek Type, under the SIL Open Font License (`vendor/fonts/OFL.txt`).
 
 **Licence.** No licence has been chosen for this project yet. Until then, the code can be viewed here but not reused without permission.
 

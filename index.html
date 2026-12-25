@@ -5,7 +5,11 @@
 <title>Tax return prep by Finspire Edulabs</title>
 <meta name="claude:search" content="A tool by Finspire Edulabs for preparing an Indian income tax return for FY 2025-26 (AY 2026-27). You add Form 16, AIS and broker statements or type the figures, and it compares the old and new regimes, works out capital gains and foreign shares, checks for differences and gives a sheet to copy into the government portal. White page with a lavender band, marigold bars and a row of steps. Also known as an ITR calculator, ITR-2 helper or tax filing assistant.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;500;600;700&display=swap">
+<meta name="theme-color" content="#cdc1ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#2e2349" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
@@ -28,10 +32,12 @@
     <p><b>Private by design.</b> Your files are read inside this page and are not uploaded. Your entries stay in this browser tab and go when you close it. Do not enter your PAN, Aadhaar or bank details; they are not needed here.</p>
     <p><b>Not official.</b> This is an independent tool by Finspire Edulabs, with no link to the Income Tax Department. The rules, form wording and 112A file layout come from the department’s published AY 2026-27 material. The department’s own calculation is final.</p>
     <p><b>Not covered yet.</b> Non-residents, freelance or business income, F&amp;O and intraday trading, sale of property, income above ₹2 crore, and interest under sections 234A, 234B and 234C. Please see a chartered accountant for those.</p>
+    <div id="install" hidden><p><b>Use it like an app.</b> It then opens from your home screen, even without internet. On Android, open the browser menu and choose “Install app” or “Add to Home screen”. On iPhone, open this page in Safari, press Share, then “Add to Home Screen”. On a computer, use the install button in the address bar of Chrome or Edge.</p><p id="install-button"></p></div>
     <p id="reset"></p>
   </div>
 </footer>
 <div id="toast" role="status"></div>
 <script type="module" src="js/ui.js"></script>
+<script type="module" src="js/install.js"></script>
 </body>
 </html>

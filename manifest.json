@@ -1,0 +1,17 @@
+{
+  "name": "Tax return prep by Finspire Edulabs",
+  "short_name": "Tax prep",
+  "description": "Prepare your Indian income tax return for AY 2026-27, then file it free on incometax.gov.in",
+  "lang": "en-IN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#cdc1ea",
+  "categories": ["finance"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
