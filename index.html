@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tax return prep by Finspire Edulabs</title>
+<meta name="claude:search" content="A tool by Finspire Edulabs for preparing an Indian income tax return for FY 2025-26 (AY 2026-27). You add Form 16, AIS and broker statements or type the figures, and it compares the old and new regimes, works out capital gains and foreign shares, checks for differences and gives a sheet to copy into the government portal. White page with a lavender band, marigold bars and a row of steps. Also known as an ITR calculator, ITR-2 helper or tax filing assistant.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="band" id="top">
+  <div class="wrap head">
+    <div>
+      <h1>Prepare your tax return for <span class="keep">AY 2026-27</span> <span class="by">Powered by Finspire Edulabs</span></h1>
+      <p>For income earned from April 2025 to March 2026 (financial year <span class="keep">2025-26).</span> Work it out here, then file it free on incometax.gov.in.</p>
+      <p class="next"><b>Coming next:</b> income earned from April 2026 to March 2027 (tax year <span class="keep">2026-27)</span> will be live here after March 2027, once the government releases the new return forms.</p>
+      <p class="next"><b>New here?</b> AY means assessment year. It is the current year, in which you file, and the tax is for income you earned in the previous year. So AY <span class="keep">2026-27</span> is for income from April 2025 to March 2026.</p>
+      <div id="notice"></div>
+    </div>
+    <section id="result" aria-live="polite" aria-label="Your result"><p>Working out the sample return…</p></section>
+  </div>
+</header>
+<nav aria-label="Steps"><div class="wrap"><div class="steps scroll" id="steps"></div><span id="pill"></span></div></nav>
+<main class="wrap" id="main"></main>
+<footer class="band">
+  <div class="wrap foot">
+    <p><b>Private by design.</b> Your files are read inside this page and are not uploaded. Your entries stay in this browser tab and go when you close it. Do not enter your PAN, Aadhaar or bank details; they are not needed here.</p>
+    <p><b>Not official.</b> This is an independent tool by Finspire Edulabs, with no link to the Income Tax Department. The rules, form wording and 112A file layout come from the department’s published AY 2026-27 material. The department’s own calculation is final.</p>
+    <p><b>Not covered yet.</b> Non-residents, freelance or business income, F&amp;O and intraday trading, sale of property, income above ₹2 crore, and interest under sections 234A, 234B and 234C. Please see a chartered accountant for those.</p>
+    <p id="reset"></p>
+  </div>
+</footer>
+<div id="toast" role="status"></div>
+<script type="module" src="js/ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+Record Type,Symbol,Plan Type,Quantity,Date Acquired,Acquisition Cost,Adjusted Cost Basis,Date Sold,Total Proceeds,Proceeds Per Share
+Summary,EXMP,RS,30,,$0.00,"$3,000.00",,"$4,500.00",
+Sell,EXMP,RS,10,03/15/2023,$0.00,"$1,000.00",08/20/2025,"$1,500.00",$150.00
+Sell,EXMP,RS,20,11/15/2024,$0.00,"$2,000.00",08/20/2025,"$3,000.00",$150.00

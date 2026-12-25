@@ -1,0 +1,14 @@
+{
+  "name": "income-tax-filing-india",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Prepares an Indian income tax return in the browser, ready to copy into the government portal",
+  "scripts": {
+    "test": "node --test \"tests/*.test.js\"",
+    "start": "python3 -m http.server 8080"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
